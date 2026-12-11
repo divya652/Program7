@@ -12,14 +12,14 @@ pipeline {
 
         stage('Compile Java Program') {
             steps {
-                echo 'Compiling Main.java...'
+                echo 'Compiling test.java...'
                 bat 'javac test.java'
             }
         }
 
         stage('Execute Java Program') {
             steps {
-                echo 'Running Main.java...'
+                echo 'Running test.java...'
                 bat 'java test'
             }
         }
