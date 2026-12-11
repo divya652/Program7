@@ -1,0 +1,43 @@
+
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout Source Code') {
+            steps {
+                echo 'Pulling code from Git repository...'
+                checkout scm
+            }
+        }
+
+        stage('Compile Java Program') {
+            steps {
+                echo 'Compiling Main.java...'
+                bat 'javac Main.java'
+            }
+        }
+
+        stage('Execute Java Program') {
+            steps {
+                echo 'Running Main.java...'
+                bat 'java Main'
+            }
+        }
+
+        stage('Code Stability Check') {
+            steps {
+                echo 'Verifying pipeline execution...'
+                bat 'echo Java program executed successfully!'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'SUCCESS: Java CI Pipeline completed successfully!'
+        }
+        failure {
+            echo 'FAILURE: Pipeline failed. Check build logs.'
+        }
+    }
+}
